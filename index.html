@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Maharaj | Data analysis and physics</title>
+<meta name="description" content="Kiran Maharaj: data analyst with a physics background. Two live models: a raid loot model for Old School RuneScape and a WASP-132 star wobble fit.">
+<meta property="og:title" content="Kiran Maharaj | Data analysis and physics">
+<meta property="og:description" content="Two of my models, live. Try them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: #FFFFFF; color: #191919; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; }
+a { color: #1D63B8; }
+a:hover { color: #134784; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 0; }
+header.top .name { font-weight: 700; font-size: 18px; color: #191919; text-decoration: none; }
+header.top nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500; }
+header.top nav a { color: #444444; text-decoration: none; padding: 12px 0; }
+header.top nav a:hover { color: #191919; }
+.eyebrow { margin: 0 0 12px; font-size: 14px; color: #666666; }
+h1 { margin: 0 0 16px; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+.lede { margin: 0 0 28px; font-size: 19px; color: #444444; max-width: 740px; }
+.panel { border: 1px solid #E6E6E6; border-radius: 12px; overflow: hidden; }
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid #E6E6E6; background: #FAFAFA; }
+.tabs button { min-height: 52px; padding: 0 24px; border: none; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-weight: 600; color: #555555; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: #191919; border-bottom-color: #257DE0; }
+.tabs button:focus-visible, .team button:focus-visible { outline: 2px solid #257DE0; outline-offset: 2px; }
+.tabpanel { padding: 24px 24px 16px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
+.controls .label { font-weight: 600; }
+.team { display: flex; flex-wrap: wrap; gap: 6px; }
+.team button { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1.5px solid #D0D0D0; background: #FFFFFF; color: #191919; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.team button[aria-pressed="true"] { background: #257DE0; border-color: #257DE0; color: #FFFFFF; }
+input[type=range] { accent-color: #257DE0; flex: 1 1 260px; min-width: 0; height: 44px; }
+svg.chart { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.caption { margin: 4px 0 0; font-size: 13px; color: #666666; }
+.summary { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; align-items: flex-start; }
+.summary p { flex: 1 1 360px; min-width: 0; margin: 0; font-size: 18px; color: #333333; }
+.kt { flex: 1 1 300px; width: 100%; max-width: 420px; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.kt th, .kt td { border-bottom: 1px solid #E6E6E6; padding: 10px 12px; text-align: left; }
+.kt thead th { font-weight: 600; color: #666666; font-size: 13px; }
+.kt tbody th { font-weight: 500; }
+.kt td { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.kt thead th:last-child { text-align: right; }
+.kt tbody tr:last-child th, .kt tbody tr:last-child td { border-bottom: none; }
+section { scroll-margin-top: 16px; }
+h2 { margin: 0 0 20px; font-size: 30px; letter-spacing: -0.01em; }
+.cards { display: flex; flex-wrap: wrap; gap: 16px; }
+.card { flex: 1 1 420px; min-width: 0; padding: 22px 24px; border: 1px solid #E6E6E6; border-radius: 10px; }
+.card .tag { margin: 0 0 6px; font-size: 13px; color: #666666; }
+.card h3 { margin: 0 0 6px; font-size: 20px; }
+.card p { margin: 0; color: #444444; }
+.card .more { display: inline-block; margin-top: 10px; font-weight: 600; }
+.cols { display: flex; flex-wrap: wrap; gap: 32px; }
+.cols > div { flex: 1 1 380px; min-width: 0; }
+.cols p { margin: 0 0 10px; color: #333333; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 32px 0 72px; border-top: 1px solid #E6E6E6; }
+footer p { margin: 0; color: #333333; max-width: 520px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1.5px solid #191919; color: #191919; }
+.btn.dark { background: #191919; color: #FFFFFF; }
+.btn:hover { color: #191919; background: #F2F2F2; }
+.btn.dark:hover { background: #333333; color: #FFFFFF; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="#top">Kiran Maharaj</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="top" style="padding: 32px 0 64px">
+  <p class="eyebrow mono">Data analyst / physics background</p>
+  <h1>Two of my models, live. Try them.</h1>
+  <p class="lede">One predicts how long Old School RuneScape players need for a new raid's rewards. The other finds a planet's year in real telescope data.</p>
+
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Choose a model">
+      <button role="tab" id="tab-raid" aria-selected="true" aria-controls="panel-raid">Raid loot model</button>
+      <button role="tab" id="tab-star" aria-selected="false" aria-controls="panel-star" tabindex="-1">WASP-132 star wobble</button>
+    </div>
+
+    <div class="tabpanel" id="panel-raid" role="tabpanel" aria-labelledby="tab-raid">
+      <div class="controls">
+        <span class="label" id="team-label">Team size</span>
+        <div class="team" role="group" aria-labelledby="team-label" id="team-buttons"></div>
+      </div>
+      <svg class="chart" id="raid-chart" viewBox="0 0 720 320" role="img"></svg>
+      <p class="caption">Share of players who have all five raid uniques (the purple log). Even damage split, no deaths, rules from Jagex's 11 November 2026 update.</p>
+    </div>
+
+    <div class="tabpanel" id="panel-star" role="tabpanel" aria-labelledby="tab-star" hidden>
+      <div class="controls">
+        <label class="label" for="period" id="period-label" style="min-width: 220px">Orbital period: 7.15 days</label>
+        <input id="period" type="range" min="660" max="770" step="1" value="715">
+      </div>
+      <svg class="chart" id="star-chart" viewBox="0 0 720 320" role="img"></svg>
+      <p class="caption">48 published HARPS measurements of WASP-132, folded on the chosen period, with a one-planet, circular-orbit fit (blue). Data as used in my WASP-132 model.</p>
+    </div>
+  </div>
+
+  <div class="summary" id="summary-raid">
+    <p id="raid-text"></p>
+    <table class="kt">
+      <thead><tr><th scope="col" style="width: 60%">Share of players finished</th><th scope="col" style="width: 40%">Hours needed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">50%</th><td id="raid-p50"></td></tr>
+        <tr><th scope="row">90%</th><td id="raid-p90"></td></tr>
+        <tr><th scope="row">99%</th><td id="raid-p99"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary" id="summary-star" hidden>
+    <p>A planet tugs its star back and forth once per orbit. Drag the period: when it's right, the points fall onto one smooth curve and the scatter drops. For WASP-132 that happens near 7.15 days.</p>
+    <table class="kt">
+      <thead><tr><th scope="col" style="width: 60%">At this period</th><th scope="col" style="width: 40%">Value</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Period</th><td id="star-period"></td></tr>
+        <tr><th scope="row">Wobble size (fit)</th><td id="star-amp"></td></tr>
+        <tr><th scope="row">Scatter around fit</th><td id="star-rms"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="work" style="padding: 0 0 64px">
+  <h2>Selected work</h2>
+  <div class="cards">
+    <div class="card">
+      <p class="tag mono">probability / monte carlo</p>
+      <h3>The Fractured Archive drop-rate model</h3>
+      <p>The full raid model, checked against one million simulated players. Its predictions matched the developer's published figures to within about three minutes per drop.</p>
+      <!-- Put the report PDF in a "files" folder with this name, or change the link. -->
+      <a class="more" href="files/tfa-report.pdf">Read the report</a>
+    </div>
+    <div class="card">
+      <p class="tag mono">astrophysics / python</p>
+      <h3>WASP-132 radial velocity model</h3>
+      <p>A Bayesian fit to three telescopes' measurements of the WASP-132 star, the full version of the second chart above.</p>
+    </div>
+    <div class="card">
+      <p class="tag mono">forecasting / python, excel</p>
+      <h3>Engineering expense forecast</h3>
+      <p>A sample budget built with openpyxl, covering overhead and taxes and projecting annual costs.</p>
+    </div>
+    <div class="card">
+      <p class="tag mono">automation / bash</p>
+      <h3>Job application scripts</h3>
+      <p>Small Bash scripts that keep my job applications organized and quick to update.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="cols" style="padding: 0 0 64px">
+  <div>
+    <h2 style="margin-bottom: 12px">About</h2>
+    <p>I come from a background in physics and creative writing, and I'm especially drawn to medical physics and cancer research.</p>
+    <p>From 2024 to 2026 I was the research administration coordinator for NASA's TESS mission at the MIT Kavli Institute, where I automated the monthly financial reporting sent to NASA.</p>
+  </div>
+  <div>
+    <h2 style="margin-bottom: 12px">Education</h2>
+    <p><strong>MIT</strong>, Advanced Study Program, Astrophysics (2025)</p>
+    <p><strong>Emerson College</strong>, M.F.A., Creative Writing (2024)</p>
+    <p><strong>Florida Atlantic University</strong>, B.S., Physics (2018)</p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <p>Open to medical physics graduate programs and to data or business analyst roles.</p>
+  <div class="btns">
+    <a class="btn dark" href="mailto:kirmaharaj@gmail.com">Email me</a>
+    <!-- Put these PDFs in the "files" folder with these names, or change the links. -->
+    <a class="btn" href="files/resume.pdf">Resume (PDF)</a>
+    <a class="btn" href="files/academic-cv.pdf">Academic CV (PDF)</a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var X0 = 56, X1 = 700, Y0 = 24, Y1 = 272;
+
+  // ---------- Raid loot model (from the Fractured Archive report) ----------
+  var B = [1/16, 1/16, 1/12.5, 1/10.5, 1/9.5, 1/8.5, 1/8, 1/7.5];      // team unique rate per raid
+  var TMIN = [44.7, 24.8, 22.8, 23.4, 24.0, 24.3, 24.5, 25.1];          // mean raid time, minutes
+  var W = [5, 4, 3, 2, 1];                                                // purple weights out of 15
+  var HMAX = 1500;
+  var NAMES = ["Solo", "2", "3", "4", "5", "6", "7", "8"];
+
+  function raidModel(n) {
+    var P = B[n - 1] / n;
+    var p = W.map(function (w) { return P * w / 15; });
+    var subs = [];
+    for (var m = 0; m < 32; m++) {
+      var q = 0, k = 0;
+      for (var i = 0; i < 5; i++) if (m & (1 << i)) { q += p[i]; k++; }
+      subs.push([k % 2 ? -1 : 1, q]);
+    }
+    function cdf(N) { var s = 0; for (var j = 0; j < subs.length; j++) s += subs[j][0] * Math.pow(1 - subs[j][1], N); return s; }
+    var hrs = TMIN[n - 1] / 60;
+    function pct(target) { var N = 0; while (cdf(N) < target) N += 1; return N * hrs; }
+    return { cdfH: function (h) { return cdf(Math.floor(h / hrs)); }, median: pct(0.5), p90: pct(0.9), p99: pct(0.99) };
+  }
+
+  // ---------- WASP-132 HARPS data (days since first point, m/s) ----------
+  var T = [0.0000,3.9734,4.9949,5.9596,12.9619,14.0075,24.0118,26.0314,29.0301,33.0022,46.8840,46.9949,47.8835,48.9010,49.0261,49.8627,49.9883,50.8719,50.9843,51.9027,51.9936,60.9637,61.9190,62.0440,62.8547,63.0382,63.8633,64.0403,64.8237,64.9789,65.9623,66.0371,66.9527,67.0557,67.8668,68.0462,68.7983,69.0117,69.8119,69.9889,70.8291,70.9825,71.8396,72.0235,72.8390,73.0332,73.8176,73.9533];
+  var RV = [31196.51,31297.07,31258.97,31225.86,31224.31,31215.37,31350.87,31299.46,31253.67,31282.68,31307.98,31299.31,31270.04,31240.82,31244.74,31248.37,31254.62,31286.24,31290.56,31333.46,31334.86,31318.92,31279.04,31270.00,31233.01,31226.17,31227.97,31228.32,31257.62,31266.74,31310.29,31307.92,31342.73,31336.83,31335.78,31330.18,31306.60,31291.63,31265.46,31250.20,31244.12,31246.16,31266.67,31270.77,31311.84,31312.32,31341.59,31331.27];
+
+  function fitAt(P) {
+    var w = 2 * Math.PI / P, N = T.length;
+    var Sss = 0, Ssc = 0, Scc = 0, Ss = 0, Sc = 0, Sy = 0, Sys = 0, Syc = 0;
+    for (var i = 0; i < N; i++) {
+      var s = Math.sin(w * T[i]), c = Math.cos(w * T[i]), y = RV[i];
+      Sss += s * s; Ssc += s * c; Scc += c * c; Ss += s; Sc += c; Sy += y; Sys += y * s; Syc += y * c;
+    }
+    var M = [[Sss, Ssc, Ss], [Ssc, Scc, Sc], [Ss, Sc, N]], v = [Sys, Syc, Sy];
+    function det(m) {
+      return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1]) - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0]) + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+    }
+    function col(j) { return det(M.map(function (row, r) { return row.map(function (x, ci) { return ci === j ? v[r] : x; }); })); }
+    var D = det(M), a = col(0) / D, b = col(1) / D, c0 = col(2) / D, ss = 0;
+    for (var k = 0; k < N; k++) { var r = RV[k] - (a * Math.sin(w * T[k]) + b * Math.cos(w * T[k]) + c0); ss += r * r; }
+    return { a: a, b: b, c0: c0, amp: Math.hypot(a, b), rms: Math.sqrt(ss / N) };
+  }
+
+  // ---------- helpers ----------
+  function fmt(v) { return Math.round(v).toLocaleString("en-US"); }
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function xOf(f) { return X0 + f * (X1 - X0); }
+  function svgX(svg, evt) {
+    var box = svg.getBoundingClientRect();
+    return (evt.clientX - box.left) / box.width * 720;
+  }
+  function gridAndAxes(svg, yLines, yLabels, xLabels, xTitle, yTitle, baselineY) {
+    var g = el("g", { stroke: "#ECECEC", "stroke-width": 1 });
+    yLines.forEach(function (y) { g.appendChild(el("line", { x1: X0, y1: y, x2: X1, y2: y })); });
+    svg.appendChild(g);
+    svg.appendChild(el("line", { x1: X0, y1: baselineY, x2: X1, y2: baselineY, stroke: "#BDBDBD", "stroke-width": 1 }));
+    var t = el("g", { "font-family": "Inter, sans-serif", "font-size": 12, fill: "#666666" });
+    yLabels.forEach(function (l) { t.appendChild(el("text", { x: 48, y: l[0] + 4, "text-anchor": "end" }, l[1])); });
+    xLabels.forEach(function (l) { t.appendChild(el("text", { x: xOf(l[0]), y: 292, "text-anchor": "middle" }, l[1])); });
+    t.appendChild(el("text", { x: 378, y: 314, "text-anchor": "middle" }, xTitle));
+    if (yTitle) t.appendChild(el("text", { x: 14, y: 148, "text-anchor": "middle", transform: "rotate(-90 14 148)" }, yTitle));
+    svg.appendChild(t);
+  }
+  function tooltip(svg, x, y, line1, line2) {
+    var tx = x > 500 ? x - 188 : x + 12, ty = Math.max(28, Math.min(y - 52, 220));
+    var g = el("g", { "pointer-events": "none" });
+    g.appendChild(el("rect", { x: tx, y: ty, width: 176, height: 44, rx: 6, fill: "#191919" }));
+    g.appendChild(el("text", { x: tx + 12, y: ty + 18, "font-family": "Inter, sans-serif", "font-size": 12, fill: "#BDBDBD" }, line1));
+    g.appendChild(el("text", { x: tx + 12, y: ty + 35, "font-family": "Inter, sans-serif", "font-size": 13, "font-weight": 600, fill: "#FFFFFF" }, line2));
+    svg.appendChild(g);
+    return g;
+  }
+
+  // ---------- Raid chart ----------
+  var team = 3, raid = null;
+  var raidSvg = document.getElementById("raid-chart");
+  var raidHover = null;
+  var teamWrap = document.getElementById("team-buttons");
+  NAMES.forEach(function (label, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.setAttribute("aria-label", i === 0 ? "Solo" : (i + 1) + " players");
+    btn.addEventListener("click", function () { team = i + 1; drawRaid(); });
+    teamWrap.appendChild(btn);
+  });
+
+  function yOfShare(v) { return Y1 - v * (Y1 - Y0); }
+
+  function drawRaid() {
+    raid = raidModel(team);
+    Array.prototype.forEach.call(teamWrap.children, function (b, i) { b.setAttribute("aria-pressed", i + 1 === team ? "true" : "false"); });
+    while (raidSvg.firstChild) raidSvg.removeChild(raidSvg.firstChild);
+    gridAndAxes(raidSvg, [24, 86, 148, 210], [[24, "100%"], [86, "75%"], [148, "50%"], [210, "25%"], [272, "0%"]],
+      [[0, "0"], [0.25, "375"], [0.5, "750"], [0.75, "1,125"], [1, "1,500"]], "Hours of raiding", null, 272);
+    var d = "";
+    for (var h = 0; h <= HMAX; h += 6) d += (h === 0 ? "M" : "L") + xOf(h / HMAX).toFixed(1) + " " + yOfShare(raid.cdfH(h)).toFixed(1) + " ";
+    var medX = xOf(Math.min(raid.median, HMAX) / HMAX);
+    raidSvg.appendChild(el("line", { x1: medX, y1: 148, x2: medX, y2: 272, stroke: "#9E9E9E", "stroke-dasharray": "4 4" }));
+    raidSvg.appendChild(el("line", { x1: X0, y1: 148, x2: medX, y2: 148, stroke: "#9E9E9E", "stroke-dasharray": "4 4" }));
+    raidSvg.appendChild(el("path", { d: d.trim(), fill: "none", stroke: "#257DE0", "stroke-width": 2, "stroke-linejoin": "round" }));
+    raidSvg.appendChild(el("circle", { cx: medX, cy: 148, r: 5, fill: "#257DE0", stroke: "#FFFFFF", "stroke-width": 2 }));
+    raidSvg.appendChild(el("text", { x: medX > 500 ? medX - 200 : medX + 10, y: 140, "font-family": "Inter, sans-serif", "font-size": 13, "font-weight": 600, fill: "#191919" }, "Half finish by " + fmt(raid.median) + " hours"));
+    raidHover = el("g", { "pointer-events": "none" });
+    raidSvg.appendChild(raidHover);
+    var hit = el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: "transparent" });
+    hit.addEventListener("pointermove", function (e) {
+      var hh = Math.round(Math.max(0, Math.min(HMAX, (svgX(raidSvg, e) - X0) / (X1 - X0) * HMAX)));
+      var hx = xOf(hh / HMAX), hy = yOfShare(raid.cdfH(hh));
+      while (raidHover.firstChild) raidHover.removeChild(raidHover.firstChild);
+      raidHover.appendChild(el("line", { x1: hx, y1: Y0, x2: hx, y2: Y1, stroke: "#191919", "stroke-width": 1 }));
+      raidHover.appendChild(el("circle", { cx: hx, cy: hy, r: 5, fill: "#257DE0", stroke: "#FFFFFF", "stroke-width": 2 }));
+      var tip = tooltip(raidSvg, hx, hy, fmt(hh) + " hours", (raid.cdfH(hh) * 100).toFixed(1) + "% have finished");
+      raidHover.appendChild(tip);
+    });
+    hit.addEventListener("pointerleave", function () { while (raidHover.firstChild) raidHover.removeChild(raidHover.firstChild); });
+    raidSvg.appendChild(hit);
+    raidSvg.setAttribute("aria-label", "Share of players with the full purple log against hours of raiding, for team size " + NAMES[team - 1] + ". Half finish by " + fmt(raid.median) + " hours.");
+
+    var teamName = team === 1 ? "solo player" : team + "-player team";
+    document.getElementById("raid-text").innerHTML = "For a " + teamName + ", half of players finish the purple log within " + fmt(raid.median) +
+      " hours. One in ten need more than " + fmt(raid.p90) + ". The full model, with every team size and the checks behind it, is in my <a href=\"files/tfa-report.pdf\">37-page report</a>.";
+    document.getElementById("raid-p50").textContent = fmt(raid.median);
+    document.getElementById("raid-p90").textContent = fmt(raid.p90);
+    document.getElementById("raid-p99").textContent = fmt(raid.p99);
+  }
+
+  // ---------- Star chart ----------
+  var starSvg = document.getElementById("star-chart");
+  var slider = document.getElementById("period");
+  function vy(v) { return 148 - v * 1.24; }
+
+  function drawStar() {
+    var P = Number(slider.value) / 100;
+    var f = fitAt(P);
+    document.getElementById("period-label").textContent = "Orbital period: " + P.toFixed(2) + " days";
+    while (starSvg.firstChild) starSvg.removeChild(starSvg.firstChild);
+    gridAndAxes(starSvg, [24, 86, 210, 272], [[24, "+100"], [86, "+50"], [148, "0"], [210, "\u221250"], [272, "\u2212100"]],
+      [[0, "0"], [0.25, "0.25"], [0.5, "0.5"], [0.75, "0.75"], [1, "1"]], "Point in the orbit (fraction of one period)", "Star's velocity, m/s", 148);
+    var md = "";
+    for (var k = 0; k <= 120; k++) {
+      var ph = k / 120, ang = 2 * Math.PI * ph;
+      md += (k === 0 ? "M" : "L") + xOf(ph).toFixed(1) + " " + vy(f.a * Math.sin(ang) + f.b * Math.cos(ang)).toFixed(1) + " ";
+    }
+    starSvg.appendChild(el("path", { d: md.trim(), fill: "none", stroke: "#257DE0", "stroke-width": 2, "stroke-linejoin": "round" }));
+    var tipLayer = el("g", { "pointer-events": "none" });
+    T.forEach(function (t, i) {
+      var phase = (t / P) % 1, vel = RV[i] - f.c0;
+      var cx = xOf(phase), cy = Math.max(Y0, Math.min(Y1, vy(vel)));
+      var dot = el("circle", { cx: cx, cy: cy, r: 5, fill: "#191919", "fill-opacity": 0.75, stroke: "#FFFFFF", "stroke-width": 1.5 });
+      var hit = el("circle", { cx: cx, cy: cy, r: 10, fill: "transparent" });
+      hit.addEventListener("pointerenter", function () {
+        while (tipLayer.firstChild) tipLayer.removeChild(tipLayer.firstChild);
+        tipLayer.appendChild(tooltip(starSvg, cx, cy, "Day " + t.toFixed(1) + " of 74", (vel >= 0 ? "+" : "\u2212") + Math.abs(vel).toFixed(1) + " m/s"));
+      });
+      hit.addEventListener("pointerleave", function () { while (tipLayer.firstChild) tipLayer.removeChild(tipLayer.firstChild); });
+      starSvg.appendChild(dot);
+      starSvg.appendChild(hit);
+    });
+    starSvg.appendChild(tipLayer);
+    starSvg.setAttribute("aria-label", "Radial velocity of WASP-132 folded on a " + P.toFixed(2) + "-day period; fitted wobble of plus or minus " +
+      f.amp.toFixed(0) + " meters per second with " + f.rms.toFixed(0) + " meters per second scatter.");
+    document.getElementById("star-period").textContent = P.toFixed(2) + " d";
+    document.getElementById("star-amp").textContent = "\u00B1" + f.amp.toFixed(0) + " m/s";
+    document.getElementById("star-rms").textContent = f.rms.toFixed(0) + " m/s";
+  }
+  slider.addEventListener("input", drawStar);
+
+  // ---------- Tabs ----------
+  var tabs = [
+    { tab: document.getElementById("tab-raid"), panel: document.getElementById("panel-raid"), summary: document.getElementById("summary-raid") },
+    { tab: document.getElementById("tab-star"), panel: document.getElementById("panel-star"), summary: document.getElementById("summary-star") }
+  ];
+  function select(idx, focus) {
+    tabs.forEach(function (t, i) {
+      var on = i === idx;
+      t.tab.setAttribute("aria-selected", on ? "true" : "false");
+      t.tab.tabIndex = on ? 0 : -1;
+      t.panel.hidden = !on;
+      t.summary.hidden = !on;
+    });
+    if (focus) tabs[idx].tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.tab.addEventListener("click", function () { select(i, false); });
+    t.tab.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); select((i + 1) % 2, true); }
+    });
+  });
+
+  drawRaid();
+  drawStar();
+})();
+</script>
+</body>
+</html>
